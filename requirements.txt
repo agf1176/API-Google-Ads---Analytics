@@ -1,3 +1,5 @@
 google-ads
 google-auth-oauthlib
 pip-system-certs
+google-analytics-data
+google-analytics-admin
