@@ -1,0 +1,3 @@
+google-ads
+google-auth-oauthlib
+pip-system-certs
