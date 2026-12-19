@@ -8,6 +8,8 @@ CLIENT_SECRET = os.path.join(BASE, "client_secret.json")
 SCOPES = [
     "https://www.googleapis.com/auth/adwords",
     "https://www.googleapis.com/auth/analytics.readonly",
+    # Necessario SO para liberar o acesso da Conta de Servico nas contas do GA4.
+    "https://www.googleapis.com/auth/analytics.manage.users",
 ]
 
 

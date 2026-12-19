@@ -1,0 +1,75 @@
+========================================================================
+COMO RODAR A INTEGRACAO GOOGLE ADS + ANALYTICS EM OUTRO COMPUTADOR (DESKTOP)
+========================================================================
+
+Por que este arquivo existe:
+A memoria do Claude fica no computador onde a conversa aconteceu e NAO
+sincroniza. Entao, em outro desktop, o Claude nao sabe nada deste projeto.
+Para resolver, abra o Claude na pasta deste projeto (que vem pelo OneDrive)
+e COLE o texto do bloco abaixo. Ele explica tudo o que o Claude precisa fazer.
+
+------------------------------------------------------------------------
+ANTES DE COMECAR (voce faz, uma vez, no outro desktop):
+------------------------------------------------------------------------
+1. A pasta "API Google Ads - Analytics" ja vem pelo OneDrive (nao precisa
+   copiar nada). Espere a OneDrive terminar de baixar (icone verde).
+2. Tenha o Python 3.12 instalado.
+3. DIFERENTE DO META: aqui as credenciais JA viajam dentro da pasta pela
+   OneDrive. NAO precisa levar token nenhum nem fazer login no outro desktop.
+   Os 3 arquivos secretos que vem junto:
+     - service_account.json .. GA4 (chave PERMANENTE: nao expira, nao pede login)
+     - client_secret.json .... login OAuth do Google Ads
+     - refresh_token.txt ..... token OAuth do Google Ads (esse expira ~7 dias)
+   Esses arquivos sao SEGREDO (como senha). Nunca compartilhe nem publique.
+
+------------------------------------------------------------------------
+BLOCO PARA COLAR NO CLAUDE (no outro desktop):
+------------------------------------------------------------------------
+Estou em outro computador e quero rodar minha integracao de relatorios do
+Google Ads + Analytics (GA4), que ja esta na pasta deste projeto (veio pelo
+OneDrive). Me ajude passo a passo (sou iniciante, Windows, PowerShell):
+
+1) Confira o Python: py --version
+   (se nao tiver, instale: winget install --id Python.Python.3.12 -e --scope user
+    --silent --accept-package-agreements --accept-source-agreements , depois
+    feche e reabra o PowerShell)
+2) Entre na pasta e instale as dependencias:
+     cd "$env:USERPROFILE\OneDrive\Documentos\CLAUDE\agencia-de-trafego\API Google Ads - Analytics"
+     py -m pip install -r requirements.txt
+   (Se o pip falhar com erro de download/conexao, e o antivirus Avast
+    inspecionando o trafego. Me avise que eu pauso o Web Shield e tento de novo.
+    A API do Google funciona normal pelo antivirus - quem resolve o certificado
+    e o ssl_fix.py, automatico.)
+3) Confira se os arquivos secretos vieram pela OneDrive (icone verde):
+     service_account.json, client_secret.json, refresh_token.txt
+   NAO precisa gerar nada novo nem fazer login: o GA4 usa a conta-robo
+   (service_account.json), que e PERMANENTE.
+4) Teste o Analytics (GA4): py listar_propriedades.py
+   (tem que listar cerca de 54 propriedades)
+5) Gere o painel limpo: py painel.py
+   (mostra os 20 clientes escolhidos, dados dos ultimos 30 dias)
+   Para trocar quem entra no painel, edite a lista em painel_config.py
+
+   Outros relatorios de Analytics:
+     py relatorio_analytics.py .... panorama de TODAS as propriedades
+     py contas_e_propriedades.py .. lista Conta -> Propriedade
+
+6) GOOGLE ADS (opcional - ainda usa login OAuth):
+     py panorama.py ....... panorama das contas ativas (30 dias)
+     py ler_campanhas.py .. resumo por campanha
+   Se der erro de autenticacao do Ads (o token do Ads expira ~7 dias):
+     py generate_refresh_token.py   e autorize no navegador.
+   O Analytics (GA4) NAO precisa disso - e permanente.
+
+REGRAS IMPORTANTES (sempre):
+- Tudo e SOMENTE LEITURA. NUNCA altere nenhuma conta de cliente.
+- Nao faca nada com efeito sem a minha permissao explicita.
+- Os arquivos de credencial sao SEGREDO: nunca exiba o conteudo no chat,
+  nunca publique, nunca mande por e-mail/chat comum.
+
+------------------------------------------------------------------------
+Observacao sobre o custo do Google Ads nos relatorios:
+O custo/CPA do Google Ads aparece ATRAVES do GA4 (as propriedades estao
+vinculadas ao Google Ads). Por isso o painel ja traz esses numeros usando
+a conta-robo permanente, sem depender do token de ~7 dias do Google Ads.
+========================================================================

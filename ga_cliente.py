@@ -1,20 +1,32 @@
 # -*- coding: utf-8 -*-
-"""Credenciais OAuth para o Google Analytics (GA4).
+"""Credenciais para o Google Analytics (GA4).
 
-Reaproveita o MESMO login do Google Ads (client_secret.json + refresh_token.txt).
-O refresh token precisa ter sido gerado com o escopo de Analytics
-(ver generate_refresh_token.py).
+Ordem de prioridade:
+  1. service_account.json  -> Conta de Servico (PERMANENTE, nao expira)  [recomendado]
+  2. client_secret.json + refresh_token.txt  -> login OAuth (expira em ~7 dias no modo teste)
+
+Basta existir o arquivo service_account.json na pasta que todos os
+relatorios passam a usar a Conta de Servico automaticamente.
 """
 import ssl_fix  # noqa: F401  (precisa vir ANTES das libs Google)
 import os
 import json
+from google.oauth2 import service_account
 from google.oauth2.credentials import Credentials
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 SCOPES = ["https://www.googleapis.com/auth/analytics.readonly"]
+SA_PATH = os.path.join(BASE, "service_account.json")
 
 
 def get_credentials():
+    # 1) Conta de Servico (permanente) -- preferida
+    if os.path.exists(SA_PATH):
+        return service_account.Credentials.from_service_account_file(
+            SA_PATH, scopes=SCOPES
+        )
+
+    # 2) Reserva: login OAuth (expira em ~7 dias enquanto o app estiver "Em teste")
     with open(os.path.join(BASE, "client_secret.json"), encoding="utf-8") as f:
         secret = json.load(f)
     info = secret.get("installed") or secret.get("web")

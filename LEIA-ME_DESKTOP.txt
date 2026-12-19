@@ -1,54 +1,70 @@
-========================================================
+============================================================
 COMO USAR ESTA PASTA NO DESKTOP (ou em qualquer PC Windows)
-========================================================
+============================================================
 
-As credenciais (client_secret.json e refresh_token.txt) funcionam em
-QUALQUER computador. Nao precisa refazer nada no Google.
+Esta pasta fica na OneDrive, entao ela SINCRONIZA SOZINHA para o
+desktop. Nao precisa copiar nada a mao: basta esperar a OneDrive
+terminar de baixar (icone verde de "concluido" nos arquivos).
 
---------------------------------------------------------
-PASSO 1 - Copiar esta pasta para o desktop
---------------------------------------------------------
-Copie a pasta "google-ads" inteira para o desktop, por exemplo para:
-   C:\GoogleAds\google-ads
-(pode ser qualquer lugar; so nao deixe em pasta publica/compartilhada,
-porque aqui dentro tem suas credenciais, que sao como senhas.)
+O que viaja junto na pasta:
+  - service_account.json ...... chave da Conta de Servico (GOOGLE ANALYTICS)
+  - client_secret.json ........ login OAuth (GOOGLE ADS)
+  - refresh_token.txt ......... token OAuth (GOOGLE ADS)
+Esses 3 arquivos sao SECRETOS (como senhas). Nunca compartilhe.
 
---------------------------------------------------------
+------------------------------------------------------------
+NOVIDADE IMPORTANTE (o que resolveu o problema do desktop)
+------------------------------------------------------------
+O GOOGLE ANALYTICS (GA4) agora usa a "conta-robo" (service_account.json),
+que e uma chave PERMANENTE: NAO pede login, NAO expira, NAO da mais
+"chave recusada" no desktop. E so a pasta estar sincronizada.
+
+------------------------------------------------------------
+PASSO 1 - Conferir a sincronizacao
+------------------------------------------------------------
+Abra esta pasta no desktop e confira se os arquivos novos estao la:
+   painel.py, painel_config.py, service_account.json
+
+------------------------------------------------------------
 PASSO 2 - Instalar o Python (uma vez so)
---------------------------------------------------------
+------------------------------------------------------------
 Abra o PowerShell e rode:
    winget install --id Python.Python.3.12 -e --scope user --silent --accept-package-agreements --accept-source-agreements
 
-Feche e abra o PowerShell de novo depois de instalar.
-Confira com:
+Feche e abra o PowerShell de novo. Confira com:
    py --version
 
---------------------------------------------------------
+------------------------------------------------------------
 PASSO 3 - Instalar as bibliotecas (uma vez so)
---------------------------------------------------------
-Entre na pasta e instale as dependencias:
-   cd C:\GoogleAds\google-ads
+------------------------------------------------------------
+Entre na pasta (ajuste o caminho se a sua OneDrive for diferente):
+   cd "$env:USERPROFILE\OneDrive\Documentos\CLAUDE\agencia-de-trafego\API Google Ads - Analytics"
    py -m pip install -r requirements.txt
 
---------------------------------------------------------
+------------------------------------------------------------
 PASSO 4 - Rodar
---------------------------------------------------------
-Panorama das contas ativas (ultimos 30 dias):
-   py panorama.py
+------------------------------------------------------------
+GOOGLE ANALYTICS (permanente - conta-robo):
+   py painel.py ................... painel limpo dos 20 clientes escolhidos
+   py relatorio_analytics.py ...... panorama de TODAS as propriedades
+   py contas_e_propriedades.py .... lista Conta -> Propriedade
+   py listar_propriedades.py ...... lista so as propriedades
 
-Resumo detalhado por campanha (todas as contas):
-   py ler_campanhas.py
+   (Para trocar quem entra no painel, edite a lista em painel_config.py)
 
-Uma conta so (pelo ID):
-   py ler_campanhas.py 9595521947
+GOOGLE ADS (ainda usa o login OAuth):
+   py panorama.py ................. panorama das contas ativas (30 dias)
+   py ler_campanhas.py ............ resumo por campanha (todas as contas)
+   py ler_campanhas.py 9595521947 . uma conta so (pelo ID)
 
-OBS: o arquivo ssl_fix.py recria sozinho o "cofre de certificados"
-(cacert_windows.pem) usando o antivirus/Windows do PRÓPRIO desktop,
-entao a parte de certificado funciona automaticamente la tambem.
+------------------------------------------------------------
+OBSERVACOES
+------------------------------------------------------------
+- ssl_fix.py recria sozinho o "cofre de certificados" (cacert_windows.pem)
+  usando o antivirus/Windows do PROPRIO desktop. Funciona automatico la.
 
---------------------------------------------------------
-Se um dia der erro de autenticacao (acontece a cada ~7 dias
-porque o app esta em modo teste): rode novamente
-   py generate_refresh_token.py
-e autorize no navegador. Pronto.
-========================================================
+- O problema dos ~7 dias agora afeta SO o GOOGLE ADS (o GA4 e permanente).
+  Se um dia um script do Ads der erro de autenticacao, rode:
+     py generate_refresh_token.py
+  e autorize no navegador. O Analytics NAO precisa disso.
+============================================================

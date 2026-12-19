@@ -1,6 +1,8 @@
 # === SEGREDOS — NUNCA versionar / subir pro GitHub ===
 client_secret.json
 refresh_token.txt
+service_account.json
+*.json
 *.pem
 google-ads.yaml
 .env
