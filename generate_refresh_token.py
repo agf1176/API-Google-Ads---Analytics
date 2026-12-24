@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """Gera o Refresh Token do Google Ads abrindo o navegador para autorizacao."""
+import ssl_fix  # faz o Python confiar nos certificados do Windows (antivirus/proxy)
 import os
 from google_auth_oauthlib.flow import InstalledAppFlow
 
